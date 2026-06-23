@@ -1,0 +1,57 @@
+\chapter{实验与结果分析}
+
+\section{实验设置}
+本文实验基于 PyTorch 框架实现，硬件配置为 Intel Core i7-12700 CPU，NVIDIA RTX 3060 GPU，32GB 内存。
+
+\begin{table}[h]
+\caption{实验数据集统计信息}
+\label{tab:dataset}
+\begin{tabular}{lccc}
+\toprule
+数据集 & 训练集 & 验证集 & 类别数 \\
+\midrule
+CIFAR-10  & 50,000 & 10,000 & 10 \\
+CIFAR-100 & 50,000 & 10,000 & 100 \\
+ImageNet  & 1.2M   & 50,000  & 1,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{实验结果}
+如表\ref{tab:result}所示，本文提出的方法在三个数据集上均取得了具有竞争力的结果。
+
+\begin{table}[h]
+\caption{不同方法在测试集上的分类准确率（\%）}
+\label{tab:result}
+\begin{tabular}{lccc}
+\toprule
+方法 & CIFAR-10 & CIFAR-100 & ImageNet \\
+\midrule
+VGG-16     & 93.5 & 73.2 & 71.6 \\
+ResNet-50  & 95.2 & 77.8 & 76.2 \\
+\textbf{本文方法} & \textbf{96.1} & \textbf{79.3} & \textbf{77.5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{讨论}
+从实验结果可以看出，本文提出的改进残差网络在保持参数量基本不变的前提下，分类精度相比原始 ResNet 有约 1\% 的提升。这说明……
+
+算法\ref{alg:train}给出了本文的训练流程。
+
+\begin{algorithm}[H]
+  \KwData{训练集 $\mathcal{D} = \{(\bm{x}_i, y_i)\}_{i=1}^N$}
+  \KwResult{训练好的网络参数 $\bm{\theta}$}
+  初始化网络参数 $\bm{\theta}$\;
+  \For{epoch $= 1$ \KwTo $T$}{
+    随机打乱训练集\;
+    \For{每个 mini-batch $B \subset \mathcal{D}$}{
+      计算损失 $\mathcal{L} = -\sum_{(\bm{x}, y) \in B} \log p(y|\bm{x}; \bm{\theta})$\;
+      反向传播计算梯度 $\nabla_{\bm{\theta}} \mathcal{L}$\;
+      更新参数 $\bm{\theta} \leftarrow \bm{\theta} - \eta \nabla_{\bm{\theta}} \mathcal{L}$\;
+    }
+    在验证集上评估模型\;
+  }
+  \caption{训练流程}
+  \label{alg:train}
+\end{algorithm}

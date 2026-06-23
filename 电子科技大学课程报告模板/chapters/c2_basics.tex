@@ -1,0 +1,30 @@
+\chapter{卷积神经网络基础}
+
+\section{卷积层}
+卷积层是卷积神经网络的核心组件，通过卷积核与输入特征图进行卷积运算来提取局部特征。第$l$层卷积层的计算公式为：
+\begin{equation}
+\label{eq:conv}
+\bm{x}^{(l)}_j = f\left( \sum_{i \in M_j} \bm{x}^{(l-1)}_i * \bm{k}^{(l)}_{ij} + b^{(l)}_j \right)
+\end{equation}
+其中，$*$表示卷积运算，$\bm{k}^{(l)}_{ij}$是卷积核，$b^{(l)}_j$是偏置项，$f(\cdot)$是激活函数。
+
+\section{池化层}
+池化层通过下采样操作减少特征图的空间尺寸，从而降低参数量并增强模型的平移不变性。常用的池化操作包括最大池化和平均池化。
+
+\section{残差网络}
+残差网络（ResNet）\cite{he2016deep}通过引入跳跃连接（skip connection）解决了深层网络的退化问题。残差块的定义为：
+\begin{equation}
+\label{eq:resnet}
+\bm{y} = \mathcal{F}(\bm{x}, \{W_i\}) + \bm{x}
+\end{equation}
+其中，$\mathcal{F}(\bm{x}, \{W_i\})$表示需要学习的残差映射。
+
+图\ref{fig:resnet}展示了残差块的基本结构。
+
+\begin{figure}[h]
+  \centering
+  % \includegraphics[width=0.5\textwidth]{resnet_block.pdf}
+  \framebox[4cm]{\parbox{3.8cm}{\centering 残差块示意图\\（此处插入图片）}}
+  \caption{残差块基本结构}
+  \label{fig:resnet}
+\end{figure}

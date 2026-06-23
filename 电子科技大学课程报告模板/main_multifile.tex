@@ -1,0 +1,45 @@
+%==============================================================================
+%  电子科技大学课程报告 — 多文件版本入口
+%  将各章节写在 chapters/ 和 misc/ 下的独立文件中，适合长文档
+%  编译方式（推荐）：latexmk main_multifile.tex
+%==============================================================================
+
+\documentclass[print]{uestc-report}
+
+% ===== 封面信息 =====
+\title{基于深度学习的图像分类方法研究}
+\author{张三}
+\school{集成电路科学与工程学院}
+\major{集成电路工程}
+\advisor{李四\chinesespace 教授}
+\coursename{机器学习}
+\studentid{2024xxxxx}
+\date{2026年6月22日}
+
+% ===== 额外宏包（按需添加） =====
+\usepackage{hyperref}
+
+\begin{document}
+
+% ===== 封面 =====
+\makecover
+
+% ===== 摘要 =====
+\input{misc/chinese_abstract}
+\input{misc/english_abstract}
+
+% ===== 目录 =====
+\thesistableofcontents
+
+% ===== 正文章节 =====
+\input{chapters/c1_intro}
+\input{chapters/c2_basics}
+\input{chapters/c3_experiment}
+\input{chapters/c4_conclusion}
+% \input{chapters/template}  % 模板章节，取消注释即可使用
+
+% ===== 参考文献 & 附录 =====
+\thesisbibliography{reference}
+\input{misc/appendix}
+
+\end{document}
